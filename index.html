@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 새해 타로 한 장</title>
-<meta name="claude:search" content="타로 카드 한 장을 뽑아 2027년 새해 운세를 보는 페이지입니다. 뒤집힌 카드를 누르면 타로 78장 중 한 장이 정방향 또는 역방향으로 나오고, 카드가 뜻하는 강점과 함께 새해 키워드, 기대할 일, 1월의 미션을 긍정적인 한 줄씩으로 보여 줍니다. 밤하늘 남색 바탕에 라이더 웨이트 타로 카드 그림이 나오는 원카드 타로, 신년 운세 뽑기입니다.">
+<meta name="claude:search" content="한국어, 영어, 몽골어, 캄보디아어로 볼 수 있습니다. 타로 카드 한 장을 뽑아 2027년 새해 운세를 보는 페이지입니다. 뒤집힌 카드를 누르면 타로 78장 중 한 장이 정방향 또는 역방향으로 나오고, 카드가 뜻하는 강점과 함께 새해 키워드, 기대할 일, 1월의 미션을 긍정적인 한 줄씩으로 보여 줍니다. 밤하늘 남색 바탕에 라이더 웨이트 타로 카드 그림이 나오는 원카드 타로, 신년 운세 뽑기입니다.">
 <meta property="og:title" content="2027 새해 타로 한 장">
 <meta property="og:description" content="카드 한 장을 뽑아 나의 새해 키워드, 기대할 일, 1월의 미션을 확인해 보세요. 좋은 이야기만 담았어요.">
 <meta property="og:type" content="website">
@@ -14,15 +14,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="카드 한 장을 뽑아 나의 새해 키워드, 기대할 일, 1월의 미션을 확인해 보세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Serif+Khmer:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* 한밤의 남색 하늘 위에 타로 카드 한 장. 한 줄 세로 배치, 카드가 주인공. */
 :root{
   color-scheme:dark;
   --night:#17123a; --dusk:#2b2060; --gold:#e8c672; --gold-dim:#a88d4c;
   --cream:#f7f0e1; --mist:#b9afd8; --rose:#eda3b8;
-  --display:"Gowun Batang","Nanum Myeongjo",serif;
-  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:"Gowun Batang","Noto Serif","Noto Serif Khmer","Nanum Myeongjo",serif;
+  --body:"Gowun Dodum","Noto Sans","Noto Sans Khmer","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -44,9 +44,20 @@ button{font:inherit;cursor:pointer}
 h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.3;margin:0;text-wrap:balance}
 .lead{margin:0;color:var(--mist);font-size:15px}
 </style>
+<style>
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.lang{flex:1 1 auto;min-width:74px;padding:9px 12px;border-radius:999px;border:1.5px solid var(--gold-dim);background:#1d1646b3;color:var(--cream);font-size:15px;line-height:1.3}
+.lang[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#221a4d;font-weight:700}
+</style>
+<nav class="langs" aria-label="언어 선택 Language">
+  <button class="lang" type="button" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
+  <button class="lang" type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  <button class="lang" type="button" data-lang="mn" lang="mn" aria-pressed="false">Монгол</button>
+  <button class="lang" type="button" data-lang="km" lang="km" aria-pressed="false">ខ្មែរ</button>
+</nav>
 <header class="head">
   <div class="year">2 0 2 7</div>
-  <h1>새해 타로 한 장</h1>
+  <h1 id="title">새해 타로 한 장</h1>
   <p class="lead" id="lead">마음속으로 새해를 떠올리고 카드를 눌러 주세요.</p>
 </header>
 
@@ -88,7 +99,7 @@ h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.3;mar
   <button class="card" id="card" type="button" aria-label="카드를 눌러 2027년 운세 뽑기">
     <span class="face back">
       <svg viewBox="0 0 100 100" fill="none" stroke="#e8c672" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M50 8L59 41 92 50 59 59 50 92 41 59 8 50 41 41Z"/><circle cx="50" cy="50" r="38" stroke-dasharray="2 7"/></svg>
-      <span class="tap">눌러서 카드 뽑기</span>
+      <span class="tap" id="tap">눌러서 카드 뽑기</span>
     </span>
     <span class="face front">
       <img id="pic" alt="" width="300" height="527">
@@ -103,7 +114,7 @@ h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.3;mar
 @keyframes pop{0%{opacity:0;transform:translateY(18px) scale(.94)}100%{opacity:1;transform:none}}
 .sheet{padding:20px 20px 6px;border:1px solid #e8c67255;border-radius:14px;background:#1d1646b3;word-break:keep-all}
 .intro{margin:0 0 4px;font-size:16px;line-height:1.75}
-.intro b{color:var(--gold);font-weight:700}
+.intro b{color:var(--gold);font-weight:700;font-family:var(--display)}
 .sheet h2{font-family:var(--display);font-weight:700;font-size:18px;color:var(--gold);margin:22px 0 2px}
 .sheet p.ans{margin:0 0 16px;font-size:17px;line-height:1.65}
 .fun{margin:0;text-align:center;font-size:15px;line-height:1.6;color:var(--rose);word-break:keep-all}
@@ -115,17 +126,21 @@ h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.3;mar
 .shot[hidden]{display:none}
 .shot figcaption{text-align:center;font-size:15px;color:var(--gold)}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--gold-dim)}
+/* 한국어가 아닐 때는 낱말 중간에서도 줄이 바뀔 수 있게, 캄보디아어는 줄 간격을 넉넉히 */
+html:not([lang="ko"]) .sheet,html:not([lang="ko"]) .fun{word-break:normal;overflow-wrap:anywhere}
+html[lang="km"] .intro,html[lang="km"] .sheet p.ans,html[lang="km"] .fun{line-height:2}
+html[lang="km"] h1,html[lang="km"] .sheet h2{line-height:1.7}
 .credit{margin:0;padding-top:14px;border-top:1px solid #ffffff22;width:100%;text-align:center;font-size:13px;color:var(--cream)}
 .foot{margin:6px 0 0;font-size:12px;color:var(--mist);text-align:center}
 </style>
 <section class="reading" id="reading" hidden aria-live="polite">
   <div class="sheet">
     <p class="intro" id="intro"></p>
-    <h2>새해 키워드</h2><p class="ans" id="r1"></p>
-    <h2>기대할 일</h2><p class="ans" id="r2"></p>
-    <h2>1월의 미션</h2><p class="ans" id="r3"></p>
+    <h2 id="hd1">새해 키워드</h2><p class="ans" id="r1"></p>
+    <h2 id="hd2">기대할 일</h2><p class="ans" id="r2"></p>
+    <h2 id="hd3">1월의 미션</h2><p class="ans" id="r3"></p>
   </div>
-  <p class="fun">타로는 재미로 보는 거예요. 좋은 기운만 쏙쏙 챙겨서 기분 좋게 새해를 시작해 보세요!</p>
+  <p class="fun" id="fun">타로는 재미로 보는 거예요. 좋은 기운만 쏙쏙 챙겨서 기분 좋게 새해를 시작해 보세요!</p>
   <div class="acts">
     <button class="btn" id="shot" type="button">결과를 이미지로 만들기</button>
     <button class="btn ghost" id="share" type="button">링크 복사해서 공유하기</button>
@@ -133,12 +148,12 @@ h1{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.3;mar
   </div>
   <p class="msg" id="msg"></p>
   <figure class="shot" id="shotbox" hidden>
-    <figcaption>아래 이미지를 길게 눌러 저장하거나 공유해 보세요.</figcaption>
+    <figcaption id="shotcap">아래 이미지를 길게 눌러 저장하거나 공유해 보세요.</figcaption>
     <img id="shotimg" alt="뽑은 카드와 새해 운세 결과를 한 장에 담은 이미지">
   </figure>
 </section>
-<p class="foot">한 번에 한 장, 새해에 힘이 되는 이야기만 담았어요.<br>카드 그림: 라이더 웨이트 스미스 타로 (1909)</p>
-<p class="credit">출처: AI로사쌤</p>
+<p class="foot"><span id="foot1">한 번에 한 장, 새해에 힘이 되는 이야기만 담았어요.</span><br><span id="foot2">카드 그림: 라이더 웨이트 스미스 타로 (1909)</span></p>
+<p class="credit" id="credit">출처: AI로사쌤</p>
 
 </main>
 <script>
@@ -276,32 +291,80 @@ let state={i:null,r:false};
 // 열 때마다 뒤집힌 카드에서 시작한다. 예전 버전이 저장해 둔 카드는 지운다
 try{localStorage.removeItem('tarot2027-card')}catch(e){}
 
+// 언어: 한국어는 이 파일 안에, 영어·몽골어·캄보디아어는 lang/ 폴더의 파일에서 필요할 때 불러온다
+const LANGS=['ko','en','mn','km'];
+let LANG='ko';
+const UI_KO={title:'새해 타로 한 장',lead0:'마음속으로 새해를 떠올리고 카드를 눌러 주세요.',lead1:'2027년, 당신에게 온 카드예요.',leadSpin:'카드가 돌고 있어요…',tap:'눌러서 카드 뽑기',
+  h:['새해 키워드','기대할 일','1월의 미션'],
+  fun:'타로는 재미로 보는 거예요. 좋은 기운만 쏙쏙 챙겨서 기분 좋게 새해를 시작해 보세요!',btnShot:'결과를 이미지로 만들기',btnShare:'링크 복사해서 공유하기',btnCopy:'결과 글 복사하기',
+  shotCap:'아래 이미지를 길게 눌러 저장하거나 공유해 보세요.',shotAlt:'뽑은 카드와 새해 운세 결과를 한 장에 담은 이미지',
+  foot1:'한 번에 한 장, 새해에 힘이 되는 이야기만 담았어요.',foot2:'카드 그림: 라이더 웨이트 스미스 타로 (1909)',credit:'출처: AI로사쌤',
+  making:'이미지를 만들고 있어요…',shotFail:'이미지를 만들지 못했어요. 화면을 캡처해서 공유해 주세요.',
+  linkCopied:'링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.',linkFail:'복사가 막혀 있어요. 이 주소를 길게 눌러 복사해 주세요: ',
+  textCopied:'결과를 복사했어요. 원하는 곳에 붙여 넣어 보세요.',textFail:'복사가 막혀 있어요. 결과 글을 길게 눌러 직접 복사해 주세요.',
+  shareText:'2027 새해 타로 한 장 뽑아 보세요!',up:'정방향',rev:'역방향',
+  intro:'원 카드 스프레드로 2027년 신년 운세를 살펴봅니다. 뽑힌 카드는 {dir}의 {card}이며, {m} 뜻합니다.',jan:'1월에는 ',
+  cvFun:'타로는 재미로 보는 거예요. 좋은 기운만 쏙쏙 챙겨요!',cardAria:'카드를 눌러 2027년 운세 뽑기',langFail:'이 언어를 불러오지 못했어요. 다시 눌러 주세요.'};
+const pack=l=>(window.TAROT_L10N||{})[l];
+const U=()=>LANG==='ko'?UI_KO:pack(LANG).ui;
+const cardName=i=>LANG==='ko'?CARDS[i][1]:pack(LANG).cards[i][0];
+const reading=(i,r)=>LANG==='ko'?CARDS[i][r?3:2]:pack(LANG).cards[i][r?2:1];
+function loadLang(l){
+  if(l==='ko'||pack(l))return Promise.resolve();
+  return new Promise((ok,no)=>{const s=document.createElement('script');s.src='lang/'+l+'.js';s.onload=()=>pack(l)?ok():no();s.onerror=no;document.head.appendChild(s)});
+}
+
 function rand(n){
   try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}
 }
-// 결과 글: [도입, 키워드, 기대할 일, 미션]
+// 결과 글: 도입(카드 이름 앞뒤), 키워드, 기대할 일, 미션
 function lines(){
-  const c=CARDS[state.i],t=state.r?c[3]:c[2],dir=state.r?'역방향':'정방향';
-  return {dir:dir,card:c[0]+'('+c[1]+')',
-    before:'원 카드 스프레드로 2027년 신년 운세를 살펴봅니다. 뽑힌 카드는 '+dir+'의 ',
-    after:'이며, '+t[0]+' 뜻합니다.',
-    key:t[1],scene:t[2],mission:'1월에는 '+t[3]};
+  const u=U(),t=reading(state.i,state.r),dir=state.r?u.rev:u.up,en=CARDS[state.i][0],nm=cardName(state.i);
+  const parts=u.intro.replace('{dir}',dir).replace('{m}',t[0]).split('{card}');
+  return {dir:dir,name:nm,card:nm===en?en:en+'('+nm+')',before:parts[0],after:parts[1],key:t[1],scene:t[2],mission:u.jan+t[3],h:u.h};
 }
 function show(){
-  const c=CARDS[state.i],L=lines(),pic=$('pic');
+  const L=lines(),pic=$('pic');
   pic.src=file(state.i);pic.className=state.r?'rev':'';
-  pic.alt=c[1]+' 타로 카드 ('+L.dir+')';
+  pic.alt=L.card+' ('+L.dir+')';
   const intro=$('intro');intro.textContent='';
   const b=document.createElement('b');b.textContent=L.card;
   intro.append(L.before,b,L.after);
   $('r1').textContent=L.key;$('r2').textContent=L.scene;$('r3').textContent=L.mission;
-  $('card').setAttribute('aria-label',c[1]+' 카드, '+L.dir);
+  $('card').setAttribute('aria-label',L.card+', '+L.dir);
 }
+// 화면의 고정 문구를 지금 언어로 바꾼다
+let revealed=false;
+function applyUI(){
+  const u=U();
+  document.documentElement.lang=LANG;
+  $('title').textContent=u.title;$('tap').textContent=u.tap;
+  $('lead').textContent=spinning?u.leadSpin:revealed?u.lead1:u.lead0;
+  ['hd1','hd2','hd3'].forEach((id,k)=>{$(id).textContent=u.h[k]});
+  $('fun').textContent=u.fun;$('shot').textContent=u.btnShot;$('share').textContent=u.btnShare;$('copy').textContent=u.btnCopy;
+  $('shotcap').textContent=u.shotCap;$('shotimg').alt=u.shotAlt;
+  $('foot1').textContent=u.foot1;$('foot2').textContent=u.foot2;$('credit').textContent=u.credit;
+  document.querySelectorAll('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG?'true':'false'));
+  $('msg').textContent='';$('shotbox').hidden=true; // 예전 언어로 만든 이미지는 감춘다
+  if(state.i!==null)show();else $('card').setAttribute('aria-label',u.cardAria);
+}
+let wanted='ko';
+async function setLang(l,fromHash){
+  if(LANGS.indexOf(l)<0)l='ko';
+  wanted=l;
+  try{await loadLang(l)}catch(e){$('msg').textContent=U().langFail;return}
+  if(wanted!==l)return; // 그사이 다른 언어를 눌렀으면 그쪽을 따른다
+  LANG=l;applyUI();
+  if(!fromHash){try{if(location.hash.slice(1)!==l)location.hash=l}catch(e){}}
+}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(LANGS.indexOf(h)>=0&&h!==LANG)setLang(h,true)});
+
 // 카드를 앞면으로 두고 결과 글을 보여 준다
 function reveal(hit){
   const card=$('card');
   card.classList.remove('spin');card.classList.add('open');
-  $('lead').textContent='2027년, 당신에게 온 카드예요.';
+  revealed=true;$('lead').textContent=U().lead1;
   $('reading').hidden=false;$('msg').textContent='';
   if(hit){impact();$('stage').classList.add('hit');$('reading').classList.add('pop');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 }
@@ -338,7 +401,7 @@ function spinThenReveal(){
   const end=()=>{if(done)return;done=true;spinning=false;reveal(true)};
   card.addEventListener('animationend',e=>{if(e.target===card)end()},{once:true});
   setTimeout(end,2000);
-  $('lead').textContent='카드가 돌고 있어요…';
+  $('lead').textContent=U().leadSpin;
   card.classList.add('spin');whoosh();
 }
 function draw(){
@@ -347,27 +410,33 @@ function draw(){
 }
 $('card').addEventListener('click',()=>{if(state.i===null&&!spinning)draw()});
 $('copy').addEventListener('click',async()=>{
-  const L=lines();
-  const text=L.before+L.card+L.after+'\n\n새해 키워드\n'+L.key+'\n\n기대할 일\n'+L.scene+'\n\n1월의 미션\n'+L.mission;
-  try{await navigator.clipboard.writeText(text);$('msg').textContent='결과를 복사했어요. 원하는 곳에 붙여 넣어 보세요.'}
-  catch(e){$('msg').textContent='복사가 막혀 있어요. 결과 글을 길게 눌러 직접 복사해 주세요.'}
+  const L=lines(),u=U();
+  const text=L.before+L.card+L.after+'\n\n'+L.h[0]+'\n'+L.key+'\n\n'+L.h[1]+'\n'+L.scene+'\n\n'+L.h[2]+'\n'+L.mission;
+  try{await navigator.clipboard.writeText(text);$('msg').textContent=u.textCopied}
+  catch(e){$('msg').textContent=u.textFail}
 });
 
 // 결과 이미지: 카드 그림과 해석 글을 한 장의 그림으로 그린다
 function loadImg(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src})}
 async function makeShot(){
-  const L=lines(),W=1080,P=84,MAXH=3200;
-  const D='"Gowun Batang","Nanum Myeongjo",serif',B='"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  try{await Promise.all([document.fonts.load('700 40px '+D),document.fonts.load('40px '+B)])}catch(e){}
+  const L=lines(),u=U(),W=1080,P=84,MAXH=3600,km=LANG==='km',LH=km?1.3:1;
+  const D='"Gowun Batang","Noto Serif","Noto Serif Khmer","Nanum Myeongjo",serif',B='"Gowun Dodum","Noto Sans","Noto Sans Khmer","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const all=[u.title,L.before,L.card,L.after,L.h.join(''),L.key,L.scene,L.mission,u.cvFun,u.credit].join(' ');
+  try{await Promise.all([document.fonts.load('700 40px '+D,all),document.fonts.load('40px '+B,all)])}catch(e){}
   const pic=await loadImg(file(state.i));
   const cv=document.createElement('canvas');cv.width=W;cv.height=MAXH;const x=cv.getContext('2d');
   if(!x.roundRect)x.roundRect=function(a,b,c,d){this.rect(a,b,c,d)};
   const bg=x.createLinearGradient(0,0,0,2200);bg.addColorStop(0,'#17123a');bg.addColorStop(.7,'#2b2060');bg.addColorStop(1,'#3a2a6e');
   x.fillStyle=bg;x.fillRect(0,0,W,MAXH);
   x.fillStyle='#ffffff88';[[130,90,3],[900,150,2],[720,60,2],[330,230,2],[1000,420,3],[70,520,2],[960,900,2],[110,1180,2]].forEach(s=>{x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()});
-  x.textAlign='center';x.textBaseline='alphabetic';
-  x.fillStyle='#e8c672';x.font='700 34px '+D;x.fillText('2 0 2 7',W/2,120);
-  x.fillStyle='#f7f0e1';x.font='700 68px '+D;x.fillText('새해 타로 한 장',W/2,210);
+  // 한 줄 글: 너비에 맞을 때까지 글자 크기를 줄여 가운데에 쓴다
+  function line(text,weight,size,fam,color,yy){
+    let s=size;for(;;){x.font=weight+s+'px '+fam;if(s<=20||x.measureText(text).width<=W-2*P)break;s-=2}
+    x.fillStyle=color;x.textAlign='center';x.fillText(text,W/2,yy);
+  }
+  x.textBaseline='alphabetic';
+  line('2 0 2 7','700 ',34,D,'#e8c672',120);
+  line(u.title,'700 ',68,D,'#f7f0e1',210);
   // 카드
   const cw=440,ch=Math.round(cw*527/300),cx=(W-cw)/2,cy=270,r=26;
   x.save();x.shadowColor='#000a';x.shadowBlur=50;x.shadowOffsetY=18;
@@ -377,50 +446,63 @@ async function makeShot(){
   x.restore();
   x.lineWidth=4;x.strokeStyle='#e8c672';x.beginPath();x.roundRect(cx,cy,cw,ch,r);x.stroke();
   let y=cy+ch+90;
-  // 낱말 단위로 줄을 바꾸며 쓴다. parts: [글, 굵게?]
-  x.textAlign='left';
+  // 여러 줄 글: 낱말 단위로 줄을 바꾼다. 캄보디아어는 띄어쓰기가 없어 브라우저의 낱말 나누기를 쓴다
+  const seg=km&&window.Intl&&Intl.Segmenter?new Intl.Segmenter('km',{granularity:'word'}):null;
+  function atoms(text,bold){
+    const out=[];
+    if(seg)for(const s of seg.segment(text))out.push({w:s.segment,b:bold,sp:/^\s+$/.test(s.segment),stick:!s.isWordLike});
+    else text.split(/(\s+)/).forEach(w=>{if(w)out.push({w:w,b:bold,sp:/^\s+$/.test(w)})});
+    return out;
+  }
   function para(parts,size,lh,color,boldColor){
-    const words=[];parts.forEach(p=>p[0].split(' ').forEach((w,k,a)=>{if(w)words.push({w:w,b:p[1],glue:k===0&&p[2]})}));
-    let lx=P;const maxX=W-P;
-    words.forEach(o=>{
+    let lx=P,pend=0;const maxX=W-P;lh=Math.round(lh*LH);x.textAlign='left';
+    const put=o=>{
       x.font=(o.b?'700 ':'')+size+'px '+(o.b?D:B);
-      const ww=x.measureText(o.w).width,sp=o.glue?0:size*.28;
-      if(lx>P&&lx+sp+ww>maxX){lx=P;y+=lh}else if(lx>P)lx+=sp;
-      x.fillStyle=o.b?boldColor:color;x.fillText(o.w,lx,y);lx+=ww;
-    });
+      const ww=x.measureText(o.w).width;
+      if(ww>maxX-P&&o.w.length>1){Array.from(o.w).forEach(ch=>put({w:ch,b:o.b}));return} // 한 줄보다 긴 덩어리는 글자 단위로
+      if(lx>P&&lx+pend+ww>maxX&&!o.stick){lx=P;y+=lh}else if(lx>P)lx+=pend;
+      pend=0;x.fillStyle=o.b?boldColor:color;x.fillText(o.w,lx,y);lx+=ww;
+    };
+    parts.forEach(p=>atoms(p[0],p[1]).forEach(o=>{if(o.sp)pend=size*.28;else put(o)}));
     y+=lh;
   }
-  para([[L.before,false],[L.card,true],[L.after,false,true]],38,62,'#f7f0e1','#e8c672');
-  [['새해 키워드',L.key],['기대할 일',L.scene],['1월의 미션',L.mission]].forEach(s=>{
+  para([[L.before,false],[L.card,true],[L.after,false]],38,62,'#f7f0e1','#e8c672');
+  [[L.h[0],L.key],[L.h[1],L.scene],[L.h[2],L.mission]].forEach(s=>{
     y+=34;para([[s[0],true]],42,58,'#f7f0e1','#e8c672');para([[s[1],false]],40,62,'#f7f0e1','#e8c672');
   });
   y+=30;x.strokeStyle='#ffffff33';x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
-  x.textAlign='center';y+=64;
-  x.fillStyle='#eda3b8';x.font='30px '+B;x.fillText('타로는 재미로 보는 거예요. 좋은 기운만 쏙쏙 챙겨요!',W/2,y);
-  y+=54;x.fillStyle='#b9afd8';x.font='28px '+B;x.fillText('출처: AI로사쌤',W/2,y);
+  y+=64;line(u.cvFun,'',30,B,'#eda3b8',y);
+  y+=54;line(u.credit,'',28,B,'#b9afd8',y);
   y+=70;
   const out=document.createElement('canvas');out.width=W;out.height=Math.min(y,MAXH);
   out.getContext('2d').drawImage(cv,0,0);
   return out.toDataURL('image/jpeg',.9);
 }
 $('shot').addEventListener('click',async()=>{
-  $('msg').textContent='이미지를 만들고 있어요…';
+  $('msg').textContent=U().making;
   try{
     $('shotimg').src=await makeShot();$('shotbox').hidden=false;$('msg').textContent='';
     $('shotbox').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){$('msg').textContent='이미지를 만들지 못했어요. 화면을 캡처해서 공유해 주세요.'}
+  }catch(e){$('msg').textContent=U().shotFail}
 });
 
 const LINK='https://aigcoop.github.io/tarot-2027/?v=2';
 $('share').addEventListener('click',async()=>{
-  const text='2027 새해 타로 한 장 뽑아 보세요!\n'+LINK;
-  try{await navigator.clipboard.writeText(text);$('msg').textContent='링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.'}
-  catch(e){$('msg').textContent='복사가 막혀 있어요. 이 주소를 길게 눌러 복사해 주세요: '+LINK}
+  const u=U(),link=LINK+(LANG==='ko'?'':'#'+LANG); // 받는 사람도 같은 언어로 열리게
+  try{await navigator.clipboard.writeText(u.shareText+'\n'+link);$('msg').textContent=u.linkCopied}
+  catch(e){$('msg').textContent=u.linkFail+link}
 });
 
 // 나올 카드를 미리 정하고 그 그림 한 장만 먼저 받아 두어, 뒤집을 때 바로 보이게
 const next={i:rand(CARDS.length),r:rand(2)===1};
 new Image().src=file(next.i);
+
+// 처음 언어: 주소 끝의 #en 같은 표시가 있으면 그것, 없으면 기기 언어, 그것도 아니면 한국어
+(function(){
+  const h=location.hash.slice(1),n=(navigator.language||'').slice(0,2).toLowerCase();
+  const first=LANGS.indexOf(h)>=0?h:LANGS.indexOf(n)>=0?n:'ko';
+  if(first!=='ko')setLang(first,true);else applyUI();
+})();
 
 // 새 버전이 올라와도 뽑은 카드가 유지되게
 const hot=window.claude&&window.claude.hot;
