@@ -8,7 +8,6 @@
 <meta property="og:title" content="2027 새해 타로 한 장">
 <meta property="og:description" content="카드 한 장을 뽑아 나의 새해 키워드, 기대할 일, 1월의 미션을 확인해 보세요. 좋은 이야기만 담았어요.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://aigcoop.github.io/tarot-2027/">
 <meta property="og:image" content="https://aigcoop.github.io/tarot-2027/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -412,7 +411,7 @@ $('shot').addEventListener('click',async()=>{
   }catch(e){$('msg').textContent='이미지를 만들지 못했어요. 화면을 캡처해서 공유해 주세요.'}
 });
 
-const LINK='https://aigcoop.github.io/tarot-2027/';
+const LINK='https://aigcoop.github.io/tarot-2027/?v=2';
 $('share').addEventListener('click',async()=>{
   const text='2027 새해 타로 한 장 뽑아 보세요!\n'+LINK;
   try{await navigator.clipboard.writeText(text);$('msg').textContent='링크를 복사했어요. 카톡이나 문자에 붙여 넣어 보내 주세요.'}
